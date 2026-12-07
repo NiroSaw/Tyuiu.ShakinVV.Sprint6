@@ -1,6 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <PackageReference Include="WinForms.DataVisualization" Version="1.10.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Tyuiu.ShakinVV.Sprint6.Task2.V18.Lib\Tyuiu.ShakinVV.Sprint6.Task2.V18.Lib.csproj" />
   </ItemGroup>
 

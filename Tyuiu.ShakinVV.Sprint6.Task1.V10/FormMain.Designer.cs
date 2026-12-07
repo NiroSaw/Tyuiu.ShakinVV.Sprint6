@@ -15,172 +15,151 @@
 
         private void InitializeComponent()
         {
-            labelTask = new Label();
-            groupBoxInput = new GroupBox();
-            labelStep = new Label();
-            textBoxStep = new TextBox();
-            labelEnd = new Label();
-            textBoxEnd = new TextBox();
-            labelStart = new Label();
-            textBoxStart = new TextBox();
-            groupBoxOutput = new GroupBox();
-            textBoxResult = new TextBox();
-            buttonCalculate = new Button();
-            buttonHelp = new Button();
-            groupBoxInput.SuspendLayout();
-            groupBoxOutput.SuspendLayout();
-            SuspendLayout();
-            // 
-            // labelTask
-            // 
-            labelTask.AutoSize = true;
-            labelTask.Font = new Font("Segoe UI", 9F);
-            labelTask.Location = new Point(12, 9);
-            labelTask.Name = "labelTask";
-            labelTask.Size = new Size(264, 30);
-            labelTask.TabIndex = 0;
-            labelTask.Text = "Написать программу табулирования функции\nF(x) = sin(x) + 2/(3x+0.5) - 2*cos(x)*2x";
-            // 
-            // groupBoxInput
-            // 
-            groupBoxInput.Controls.Add(labelStep);
-            groupBoxInput.Controls.Add(textBoxStep);
-            groupBoxInput.Controls.Add(labelEnd);
-            groupBoxInput.Controls.Add(textBoxEnd);
-            groupBoxInput.Controls.Add(labelStart);
-            groupBoxInput.Controls.Add(textBoxStart);
-            groupBoxInput.Location = new Point(15, 55);
-            groupBoxInput.Name = "groupBoxInput";
-            groupBoxInput.Size = new Size(400, 80);
-            groupBoxInput.TabIndex = 1;
-            groupBoxInput.TabStop = false;
-            groupBoxInput.Text = "Ввод данных";
-            // 
-            // labelStep
-            // 
-            labelStep.AutoSize = true;
-            labelStep.Location = new Point(210, 25);
-            labelStep.Name = "labelStep";
-            labelStep.Size = new Size(32, 15);
-            labelStep.TabIndex = 4;
-            labelStep.Text = "Шаг:";
-            // 
-            // textBoxStep
-            // 
-            textBoxStep.Location = new Point(210, 45);
-            textBoxStep.Name = "textBoxStep";
-            textBoxStep.Size = new Size(80, 23);
-            textBoxStep.TabIndex = 5;
-            textBoxStep.Text = "1";
-            // 
-            // labelEnd
-            // 
-            labelEnd.AutoSize = true;
-            labelEnd.Location = new Point(110, 25);
-            labelEnd.Name = "labelEnd";
-            labelEnd.Size = new Size(44, 15);
-            labelEnd.TabIndex = 2;
-            labelEnd.Text = "Конец:";
-            // 
-            // textBoxEnd
-            // 
-            textBoxEnd.Location = new Point(110, 45);
-            textBoxEnd.Name = "textBoxEnd";
-            textBoxEnd.Size = new Size(80, 23);
-            textBoxEnd.TabIndex = 3;
-            textBoxEnd.Text = "5";
-            // 
-            // labelStart
-            // 
-            labelStart.AutoSize = true;
-            labelStart.Location = new Point(10, 25);
-            labelStart.Name = "labelStart";
-            labelStart.Size = new Size(52, 15);
-            labelStart.TabIndex = 0;
-            labelStart.Text = "Начало:";
-            // 
-            // textBoxStart
-            // 
-            textBoxStart.Location = new Point(10, 45);
-            textBoxStart.Name = "textBoxStart";
-            textBoxStart.Size = new Size(80, 23);
-            textBoxStart.TabIndex = 1;
-            textBoxStart.Text = "-5";
-            // 
-            // groupBoxOutput
-            // 
-            groupBoxOutput.Controls.Add(textBoxResult);
-            groupBoxOutput.Location = new Point(15, 145);
-            groupBoxOutput.Name = "groupBoxOutput";
-            groupBoxOutput.Size = new Size(400, 250);
-            groupBoxOutput.TabIndex = 2;
-            groupBoxOutput.TabStop = false;
-            groupBoxOutput.Text = "Вывод данных (Таблица)";
-            // 
-            // textBoxResult
-            // 
-            textBoxResult.Dock = DockStyle.Fill;
-            textBoxResult.Font = new Font("Consolas", 10F);
-            textBoxResult.Location = new Point(3, 19);
-            textBoxResult.Multiline = true;
-            textBoxResult.Name = "textBoxResult";
-            textBoxResult.ReadOnly = true;
-            textBoxResult.ScrollBars = ScrollBars.Vertical;
-            textBoxResult.Size = new Size(394, 228);
-            textBoxResult.TabIndex = 0;
-            // 
-            // buttonCalculate
-            // 
-            buttonCalculate.Location = new Point(280, 405);
-            buttonCalculate.Name = "buttonCalculate";
-            buttonCalculate.Size = new Size(135, 35);
-            buttonCalculate.TabIndex = 4;
-            buttonCalculate.Text = "Выполнить";
-            buttonCalculate.UseVisualStyleBackColor = true;
-            buttonCalculate.Click += buttonCalculate_Click;
-            // 
-            // buttonHelp
-            // 
-            buttonHelp.Location = new Point(230, 405);
-            buttonHelp.Name = "buttonHelp";
-            buttonHelp.Size = new Size(40, 35);
-            buttonHelp.TabIndex = 3;
-            buttonHelp.Text = "?";
-            buttonHelp.UseVisualStyleBackColor = true;
-            buttonHelp.Click += buttonHelp_Click;
-            // 
-            // FormMain
-            // 
-            ClientSize = new Size(435, 455);
-            Controls.Add(labelTask);
-            Controls.Add(groupBoxInput);
-            Controls.Add(groupBoxOutput);
-            Controls.Add(buttonHelp);
-            Controls.Add(buttonCalculate);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
-            Name = "FormMain";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Спринт 6 | Таск 1 | Вариант 10 | Шакин В.В.";
-            groupBoxInput.ResumeLayout(false);
-            groupBoxInput.PerformLayout();
-            groupBoxOutput.ResumeLayout(false);
-            groupBoxOutput.PerformLayout();
-            ResumeLayout(false);
-            PerformLayout();
+            this.groupBoxCondition = new System.Windows.Forms.GroupBox();
+            this.labelConditionText = new System.Windows.Forms.Label();
+            this.groupBoxInput = new System.Windows.Forms.GroupBox();
+            this.textBoxEnd = new System.Windows.Forms.TextBox();
+            this.textBoxStart = new System.Windows.Forms.TextBox();
+            this.labelEnd = new System.Windows.Forms.Label();
+            this.labelStart = new System.Windows.Forms.Label();
+            this.groupBoxOutput = new System.Windows.Forms.GroupBox();
+            this.textBoxResult = new System.Windows.Forms.TextBox();
+            this.labelResult = new System.Windows.Forms.Label();
+            this.buttonHelp = new System.Windows.Forms.Button();
+            this.buttonCalculate = new System.Windows.Forms.Button();
+            this.groupBoxCondition.SuspendLayout();
+            this.groupBoxInput.SuspendLayout();
+            this.groupBoxOutput.SuspendLayout();
+            this.SuspendLayout();
+
+            this.groupBoxCondition.Controls.Add(this.labelConditionText);
+            this.groupBoxCondition.Location = new System.Drawing.Point(12, 12);
+            this.groupBoxCondition.Name = "groupBoxCondition";
+            this.groupBoxCondition.Size = new System.Drawing.Size(420, 200);
+            this.groupBoxCondition.TabIndex = 0;
+            this.groupBoxCondition.TabStop = false;
+            this.groupBoxCondition.Text = "Условие";
+
+            this.labelConditionText.AutoSize = true;
+            this.labelConditionText.Location = new System.Drawing.Point(15, 25);
+            this.labelConditionText.Name = "labelConditionText";
+            this.labelConditionText.Size = new System.Drawing.Size(380, 60);
+            this.labelConditionText.TabIndex = 0;
+            this.labelConditionText.Text = "Протабулировать функцию F(x) = sin(x) + 2/(3x+0.5) - 2*cos(x)*2x\r\nна заданном диапазоне.\r\nРезультат вывести в виде таблицы.";
+
+            this.groupBoxInput.Controls.Add(this.textBoxEnd);
+            this.groupBoxInput.Controls.Add(this.textBoxStart);
+            this.groupBoxInput.Controls.Add(this.labelEnd);
+            this.groupBoxInput.Controls.Add(this.labelStart);
+            this.groupBoxInput.Location = new System.Drawing.Point(12, 230);
+            this.groupBoxInput.Name = "groupBoxInput";
+            this.groupBoxInput.Size = new System.Drawing.Size(420, 100);
+            this.groupBoxInput.TabIndex = 1;
+            this.groupBoxInput.TabStop = false;
+            this.groupBoxInput.Text = "Ввод данных";
+
+            this.labelStart.AutoSize = true;
+            this.labelStart.Location = new System.Drawing.Point(15, 25);
+            this.labelStart.Name = "labelStart";
+            this.labelStart.Size = new System.Drawing.Size(70, 15);
+            this.labelStart.TabIndex = 0;
+            this.labelStart.Text = "Старт шага:";
+
+            this.textBoxStart.Location = new System.Drawing.Point(15, 50);
+            this.textBoxStart.Name = "textBoxStart";
+            this.textBoxStart.Size = new System.Drawing.Size(100, 23);
+            this.textBoxStart.TabIndex = 1;
+            this.textBoxStart.Text = "-5";
+
+            this.labelEnd.AutoSize = true;
+            this.labelEnd.Location = new System.Drawing.Point(150, 25);
+            this.labelEnd.Name = "labelEnd";
+            this.labelEnd.Size = new System.Drawing.Size(76, 15);
+            this.labelEnd.TabIndex = 2;
+            this.labelEnd.Text = "Конец шага:";
+
+            this.textBoxEnd.Location = new System.Drawing.Point(150, 50);
+            this.textBoxEnd.Name = "textBoxEnd";
+            this.textBoxEnd.Size = new System.Drawing.Size(100, 23);
+            this.textBoxEnd.TabIndex = 3;
+            this.textBoxEnd.Text = "5";
+
+            this.groupBoxOutput.Controls.Add(this.textBoxResult);
+            this.groupBoxOutput.Controls.Add(this.labelResult);
+            this.groupBoxOutput.Location = new System.Drawing.Point(440, 12);
+            this.groupBoxOutput.Name = "groupBoxOutput";
+            this.groupBoxOutput.Size = new System.Drawing.Size(298, 318);
+            this.groupBoxOutput.TabIndex = 2;
+            this.groupBoxOutput.TabStop = false;
+            this.groupBoxOutput.Text = "Вывод данных";
+
+            this.labelResult.AutoSize = true;
+            this.labelResult.Location = new System.Drawing.Point(10, 25);
+            this.labelResult.Name = "labelResult";
+            this.labelResult.Size = new System.Drawing.Size(63, 15);
+            this.labelResult.TabIndex = 0;
+            this.labelResult.Text = "Результат:";
+
+            this.textBoxResult.Font = new System.Drawing.Font("Consolas", 10F);
+            this.textBoxResult.Location = new System.Drawing.Point(10, 50);
+            this.textBoxResult.Multiline = true;
+            this.textBoxResult.Name = "textBoxResult";
+            this.textBoxResult.ReadOnly = true;
+            this.textBoxResult.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.textBoxResult.Size = new System.Drawing.Size(278, 250);
+            this.textBoxResult.TabIndex = 1;
+
+            this.buttonHelp.BackColor = System.Drawing.Color.DodgerBlue;
+            this.buttonHelp.ForeColor = System.Drawing.Color.White;
+            this.buttonHelp.Location = new System.Drawing.Point(440, 345);
+            this.buttonHelp.Name = "buttonHelp";
+            this.buttonHelp.Size = new System.Drawing.Size(100, 40);
+            this.buttonHelp.TabIndex = 3;
+            this.buttonHelp.Text = "Справка";
+            this.buttonHelp.UseVisualStyleBackColor = false;
+            this.buttonHelp.Click += new System.EventHandler(this.buttonHelp_Click);
+
+            this.buttonCalculate.BackColor = System.Drawing.Color.Green;
+            this.buttonCalculate.ForeColor = System.Drawing.Color.White;
+            this.buttonCalculate.Location = new System.Drawing.Point(550, 345);
+            this.buttonCalculate.Name = "buttonCalculate";
+            this.buttonCalculate.Size = new System.Drawing.Size(188, 40);
+            this.buttonCalculate.TabIndex = 4;
+            this.buttonCalculate.Text = "Выполнить";
+            this.buttonCalculate.UseVisualStyleBackColor = false;
+            this.buttonCalculate.Click += new System.EventHandler(this.buttonCalculate_Click);
+
+            this.ClientSize = new System.Drawing.Size(750, 400);
+            this.Controls.Add(this.buttonCalculate);
+            this.Controls.Add(this.buttonHelp);
+            this.Controls.Add(this.groupBoxOutput);
+            this.Controls.Add(this.groupBoxInput);
+            this.Controls.Add(this.groupBoxCondition);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Спринт 6 | Таск 1 | Вариант 10 | Шакин В.В.";
+
+            this.groupBoxCondition.ResumeLayout(false);
+            this.groupBoxCondition.PerformLayout();
+            this.groupBoxInput.ResumeLayout(false);
+            this.groupBoxInput.PerformLayout();
+            this.groupBoxOutput.ResumeLayout(false);
+            this.groupBoxOutput.PerformLayout();
+            this.ResumeLayout(false);
         }
 
-        private System.Windows.Forms.Label labelTask;
+        private System.Windows.Forms.GroupBox groupBoxCondition;
+        private System.Windows.Forms.Label labelConditionText;
         private System.Windows.Forms.GroupBox groupBoxInput;
-        private System.Windows.Forms.Label labelStart;
+        private System.Windows.Forms.TextBox textBoxEnd;
         private System.Windows.Forms.TextBox textBoxStart;
         private System.Windows.Forms.Label labelEnd;
-        private System.Windows.Forms.TextBox textBoxEnd;
-        private System.Windows.Forms.Label labelStep;
-        private System.Windows.Forms.TextBox textBoxStep;
+        private System.Windows.Forms.Label labelStart;
         private System.Windows.Forms.GroupBox groupBoxOutput;
         private System.Windows.Forms.TextBox textBoxResult;
-        private System.Windows.Forms.Button buttonCalculate;
+        private System.Windows.Forms.Label labelResult;
         private System.Windows.Forms.Button buttonHelp;
+        private System.Windows.Forms.Button buttonCalculate;
     }
 }
