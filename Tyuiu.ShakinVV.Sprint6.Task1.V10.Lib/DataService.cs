@@ -1,8 +1,7 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint6;
-
 namespace Tyuiu.ShakinVV.Sprint6.Task1.V10.Lib;
 
-public class DataService
+public class DataService : ISprint6Task1V10
 {
     public double[] GetMassFunction(int startValue, int stopValue)
     {
