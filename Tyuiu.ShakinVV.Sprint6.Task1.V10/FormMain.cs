@@ -17,41 +17,38 @@ namespace Tyuiu.ShakinVV.Sprint6.Task1.V10
         {
             try
             {
-                // Читаем данные из полей
-                double start = Convert.ToDouble(textBoxStart.Text);
-                double end = Convert.ToDouble(textBoxEnd.Text);
-                double step = Convert.ToDouble(textBoxStep.Text);
+                // Читаем начало и конец (шаг 1 заложен в самой библиотеке)
+                int start = Convert.ToInt32(textBoxStart.Text);
+                int end = Convert.ToInt32(textBoxEnd.Text);
 
                 DataService ds = new DataService();
 
-                // Заголовок таблицы
+                // Получаем готовый массив значений
+                double[] results = ds.GetMassFunction(start, end);
+
+                // Формируем строку для вывода
                 string resultText = "X\t\tF(x)\r\n";
                 resultText += "------------------------\r\n";
 
-                // Цикл табулирования
-                for (double x = start; x <= end; x += step)
+                int currentX = start;
+                for (int i = 0; i < results.Length; i++)
                 {
-                    double y = ds.Calculate(x);
-                    // Вывод с выравниванием и 2 знаками после запятой
-                    resultText += $"{x:F2}\t\t{y:F2}\r\n";
+                    // Выводим X и соответствующее ему значение из массива
+                    resultText += $"{currentX:F2}\t\t{results[i]:F2}\r\n";
+                    currentX++;
                 }
 
                 textBoxResult.Text = resultText;
             }
             catch (Exception)
             {
-                MessageBox.Show("Проверьте правильность ввода чисел!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Проверьте правильность ввода целых чисел!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void buttonHelp_Click(object sender, EventArgs e)
         {
             MessageBox.Show("Разработал: Шакин В.В.\nЗадание: табулирование функции.", "Справка");
-        }
-
-        private void labelTask_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }
