@@ -7,29 +7,16 @@ namespace Tyuiu.ShakinVV.Sprint6.Task7.V2
 {
     public partial class FormMain : Form
     {
-        private int[,] currentMatrix;
+        private string currentFilePath = "";
 
         public FormMain()
         {
             InitializeComponent();
 
-            string projectDir = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(AppDomain.CurrentDomain.BaseDirectory)));
-            string releaseDir = Path.Combine(projectDir, "bin", "Release");
-
-            if (Directory.Exists(releaseDir))
-            {
-                openFileDialog1.InitialDirectory = releaseDir;
-                saveFileDialog1.InitialDirectory = releaseDir;
-            }
-            else
-            {
-                openFileDialog1.InitialDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                saveFileDialog1.InitialDirectory = AppDomain.CurrentDomain.BaseDirectory;
-            }
-
+            openFileDialog1.InitialDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            saveFileDialog1.InitialDirectory = AppDomain.CurrentDomain.BaseDirectory;
             openFileDialog1.FileName = "InPutDataFileTask7V2.csv";
             saveFileDialog1.FileName = "OutPutFileTask7.csv";
-
             openFileDialog1.RestoreDirectory = true;
             saveFileDialog1.RestoreDirectory = true;
         }
@@ -42,19 +29,24 @@ namespace Tyuiu.ShakinVV.Sprint6.Task7.V2
             {
                 try
                 {
-                    DataService ds = new DataService();
-                    currentMatrix = ds.GetMatrix(openFileDialog1.FileName);
+                    currentFilePath = openFileDialog1.FileName;
+
+                    string[] lines = File.ReadAllLines(currentFilePath);
+                    string[] firstLine = lines[0].Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+                    int cols = firstLine.Length;
+                    int rows = lines.Length;
 
                     dataGridViewIn.Columns.Clear();
                     dataGridViewIn.Rows.Clear();
-                    dataGridViewIn.ColumnCount = currentMatrix.GetLength(1);
-                    dataGridViewIn.RowCount = currentMatrix.GetLength(0);
+                    dataGridViewIn.ColumnCount = cols;
+                    dataGridViewIn.RowCount = rows;
 
-                    for (int i = 0; i < currentMatrix.GetLength(0); i++)
+                    for (int i = 0; i < rows; i++)
                     {
-                        for (int j = 0; j < currentMatrix.GetLength(1); j++)
+                        string[] temp = lines[i].Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+                        for (int j = 0; j < cols; j++)
                         {
-                            dataGridViewIn.Rows[i].Cells[j].Value = currentMatrix[i, j];
+                            dataGridViewIn.Rows[i].Cells[j].Value = temp[j];
                         }
                     }
                 }
@@ -67,14 +59,14 @@ namespace Tyuiu.ShakinVV.Sprint6.Task7.V2
 
         private void toolStripButtonRun_Click(object sender, EventArgs e)
         {
-            if (currentMatrix == null)
+            if (string.IsNullOrEmpty(currentFilePath) || !File.Exists(currentFilePath))
             {
                 MessageBox.Show("Сначала загрузите файл!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             DataService ds = new DataService();
-            int[,] resultMatrix = ds.Calculate(currentMatrix);
+            int[,] resultMatrix = ds.GetMatrix(currentFilePath);
 
             dataGridViewOut.Columns.Clear();
             dataGridViewOut.Rows.Clear();

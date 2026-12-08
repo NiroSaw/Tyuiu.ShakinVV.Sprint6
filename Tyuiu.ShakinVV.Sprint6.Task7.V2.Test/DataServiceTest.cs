@@ -8,27 +8,6 @@ namespace Tyuiu.ShakinVV.Sprint6.Task7.V2.Test
     public class DataServiceTest
     {
         [TestMethod]
-        public void ValidCalculate()
-        {
-            DataService ds = new DataService();
-            int[,] matrix = {
-                { 1, 2, 3, 4 },
-                { 2, 4, 6, 8 },
-                { 1, 3, 5, 7 }
-            };
-
-            int[,] res = ds.Calculate(matrix);
-
-            Assert.AreEqual(555, res[1, 0]);
-            Assert.AreEqual(555, res[1, 1]);
-            Assert.AreEqual(555, res[1, 2]);
-            Assert.AreEqual(555, res[1, 3]);
-
-            Assert.AreEqual(1, res[0, 0]);
-            Assert.AreEqual(3, res[2, 1]);
-        }
-
-        [TestMethod]
         public void ValidGetMatrix()
         {
             DataService ds = new DataService();
@@ -39,8 +18,11 @@ namespace Tyuiu.ShakinVV.Sprint6.Task7.V2.Test
 
             Assert.AreEqual(2, res.GetLength(0));
             Assert.AreEqual(3, res.GetLength(1));
+
             Assert.AreEqual(1, res[0, 0]);
+            Assert.AreEqual(555, res[1, 0]);
             Assert.AreEqual(5, res[1, 1]);
+            Assert.AreEqual(555, res[1, 2]);
 
             File.Delete(tempFile);
         }
